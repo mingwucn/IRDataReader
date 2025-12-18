@@ -4,7 +4,6 @@ A Python-based tool for converting proprietary `.ravi` video files into scientif
 
 ## Features
 
-- **Secure Calibration**: Calibration data (`cali.csv`) is encrypted to `cali.bin`; only the main script can decrypt it in memory.
 - **Flexible Input**: Process a single `.ravi` file or all `.ravi` files in a directory (recursive).
 - **Multiple Export Formats**:
   - **H5** (always exported): All frames in a single HDF5 file with dataset `temperature`.
