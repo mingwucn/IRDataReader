@@ -1,0 +1,8 @@
+# Core dependencies for IRData_Reader
+numpy>=2.0.0
+pandas>=2.0.0
+h5py>=3.10.0
+matplotlib>=3.7.0
+cryptography>=42.0.0
+opencv-python>=4.8.0
+tqdm>=4.65.0
