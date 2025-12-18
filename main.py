@@ -160,7 +160,7 @@ def export_images(temperature_frames, output_dir, vmin=None, vmax=None, cmap='ma
     Generate PNG images for each frame using a global colormap.
     
     If vmin/vmax are not provided, compute global min/max across all frames.
-    Also creates a separate colorbar.png indicating the scale.
+    Creates a separate horizontal colormap image (colormap.png).
     """
     os.makedirs(output_dir, exist_ok=True)
     
@@ -176,23 +176,23 @@ def export_images(temperature_frames, output_dir, vmin=None, vmax=None, cmap='ma
         fig, ax = plt.subplots(figsize=(8, 6))
         im = ax.imshow(frame, cmap=cmap, vmin=vmin, vmax=vmax)
         ax.axis('off')
-        plt.colorbar(im, ax=ax, label='Temperature')
+        # No colorbar on individual images
         png_path = os.path.join(output_dir, f"frame_{i+1:03d}.png")
         plt.savefig(png_path, dpi=150, bbox_inches='tight')
         plt.close(fig)
     
-    # Create a standalone colorbar
-    fig, ax = plt.subplots(figsize=(1, 6))
+    # Create a standalone horizontal colormap
+    fig, ax = plt.subplots(figsize=(6, 1))
     norm = matplotlib.colors.Normalize(vmin=vmin, vmax=vmax)
     sm = matplotlib.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
-    cbar = plt.colorbar(sm, cax=ax)
-    cbar.set_label('Temperature', rotation=270, labelpad=15)
-    colorbar_path = os.path.join(output_dir, "colorbar.png")
-    plt.savefig(colorbar_path, dpi=150, bbox_inches='tight')
+    cbar = plt.colorbar(sm, cax=ax, orientation='horizontal')
+    cbar.set_label('Temperature (°C)', labelpad=10)
+    colormap_path = os.path.join(output_dir, "colormap.png")
+    plt.savefig(colormap_path, dpi=150, bbox_inches='tight')
     plt.close(fig)
     print(f"Images saved in: {output_dir}")
-    print(f"Colorbar saved: {colorbar_path}")
+    print(f"Colormap saved: {colormap_path}")
     
     return vmin, vmax
 
